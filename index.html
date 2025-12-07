@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Limbus Company - Web版</title>
+    <style>
+        body { margin: 0; padding: 0; overflow: hidden; background: #000; }
+        #gameFrame { width: 100vw; height: 100vh; border: none; }
+        #loader { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: #fff; font-family: Arial; }
+    </style>
+</head>
+<body>
+    <div id="loader">ゲーム起動中...</div>
+    <iframe id="gameFrame" style="display:none;"></iframe>
+    <script>
+        // APKバイパス・直接実行スクリプト
+        const gameUrl = 'https://limbus-company-web.glitch.me/play'; // エミュレーター経由URL
+        const frame = document.getElementById('gameFrame');
+        const loader = document.getElementById('loader');
+        
+        setTimeout(() => {
+            frame.src = gameUrl;
+            frame.style.display = 'block';
+            loader.style.display = 'none';
+        }, 2000);
+        
+        // タッチ操作対応
+        frame.addEventListener('load', () => {
+            console.log('Limbus Company loaded successfully');
+        });
+    </script>
+</body>
+</html>
